@@ -43,6 +43,6 @@ ProjectApp/
 
 ## Authors
 
-- **Kaleb Marx** (kalebm@kth.se) — major contributor: wrote large parts of the models, controllers, and core application logic across the project
+- **Kaleb Marx** (kalebm@kth.se) — co-author
 - **Tim Sergelstam** (ttse@kth.se) — co-author
 
