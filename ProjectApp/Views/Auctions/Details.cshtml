@@ -1,0 +1,92 @@
+@model ProjectApp.Models.AuctionDetailsVm
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>AuctionDetailsVm</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UserName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UserName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.StartingPrice)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.StartingPrice)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.HighestBid)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.HighestBid)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EndTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EndTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IsActive)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IsActive)
+        </dd>
+    </dl>
+    <h4>Bids</h4>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Created at</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var bid in Model.BidVMs)
+        {
+            <tr>
+                <td>@bid.UserName</td>
+                <td>@bid.Amount</td>
+                <td>@bid.CreatedAt</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<div>
+    @if (Model.UserName == User.Identity?.Name)
+    {
+        <a asp-action="EditDescription" asp-route-id="@Model.Id">
+            Change description
+        </a>
+    }
+    <a asp-action="Index">Back to List</a>
+    @if (Model.IsActive && Model.UserName != User.Identity?.Name)
+    {
+        <a asp-action="AddBid" asp-route-id="@Model.Id">
+            Add bid
+        </a>
+    }
+</div>
